@@ -1,0 +1,17 @@
+--- a/src/cairo-xlib-surface.c
++++ b/src/cairo-xlib-surface.c
+@@ -264,6 +264,14 @@
+ 	xrender_format->direct.blueMask)
+ 	    content |= CAIRO_CONTENT_COLOR;
+ 
++    /* Kindle e-ink Xorg exposes an 8-bit StaticGray visual (PictTypeIndexed).
++     * Its PictFormat has no direct color masks, so the computation above yields
++     * 0, which is not a valid cairo_content_t and makes cairo_surface_create_similar()
++     * fail with CAIRO_STATUS_INVALID_CONTENT (GTK3 then draws nothing at all).
++     * Treat indexed visuals as opaque COLOR surfaces. */
++    if (content == 0)
++	content = CAIRO_CONTENT_COLOR;
++
+     return content;
+ }
+ 

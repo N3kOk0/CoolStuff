@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "name": "Kindle 用户脚本注入测试",
+      "priority": 1,
+      "items": [
+        {
+          "name": "打开远程页面（example.com）",
+          "action": "/mnt/us/extensions/userscript-demo/bin/start.sh --remote"
+        },
+        {
+          "name": "打开本地测试页（file://）",
+          "action": "/mnt/us/extensions/userscript-demo/bin/start.sh --local"
+        },
+        {
+          "name": "使用 url.txt 里的地址",
+          "action": "/mnt/us/extensions/userscript-demo/bin/start.sh --file"
+        },
+        {
+          "name": "停止演示",
+          "action": "/mnt/us/extensions/userscript-demo/bin/start.sh --stop"
+        }
+      ]
+    }
+  ]
+}
